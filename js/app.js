@@ -469,7 +469,7 @@
     loadAnalyzedBuckets(
       buckets,
       t('demoSourceName'),
-      ['following.json', 'followers_1.json', 'close_friends.json', 'pending_follow_requests.json', 'blocked_profiles.json'],
+      ['following.json', 'followers_1.json'],
       true
     );
     showToast(t('toastDemoLoaded'));
@@ -1357,9 +1357,8 @@
 
   function handleGiveawayDemo() {
     showUploadAlert('');
-    const demoBuckets = Parser.createDemoBuckets();
     if (!state.giveawayFollowersSet || state.giveawayFollowersSet.size === 0) {
-      state.giveawayFollowersSet = new Set(demoBuckets.followers.keys());
+      state.giveawayFollowersSet = new Set(['joapps.app']);
       syncGiveawayFollowerUI();
     }
     const chk = document.getElementById('giveawayRequireFollower');
@@ -1370,28 +1369,19 @@
     const ta = document.getElementById('giveawayParticipants');
     const titleEl = document.getElementById('giveawayTitle');
     const hostEl = document.getElementById('giveawayHost');
+    const altEl = document.getElementById('giveawayAlternatesCount');
 
     if (ta) {
-      ta.value = [
-        '@martu.fotografia ¡Participo! 🎉',
-        '@lucas.dev.ar Yo quiero participar',
-        '@sofia.arquitectura @gaston.musica',
-        '@camila.ilustra Participando ✨',
-        '@nico.filmmaker',
-        '@valen.ceramica',
-        '@tomas.ux',
-        '@agus.creativa',
-        '@fede.product',
-        '@juli.diseno',
-        '@cuenta_que_no_me_sigue_ejemplo',
-        '@martu.fotografia (comentario duplicado)'
-      ].join('\n');
+      ta.value = '@joapps.app ¡Participo! 🎉';
     }
     if (titleEl && !titleEl.value.trim()) {
-      titleEl.value = state.lang === 'en' ? 'VeriNauta Anniversary Giveaway' : 'Sorteo Aniversario VeriNauta';
+      titleEl.value = state.lang === 'en' ? 'VeriNauta Giveaway Demo' : 'Sorteo de Ejemplo VeriNauta';
     }
     if (hostEl && !hostEl.value.trim()) {
-      hostEl.value = '@joapps.ok';
+      hostEl.value = '@joapps.app';
+    }
+    if (altEl) {
+      altEl.value = '0';
     }
 
     updateGiveawayLiveStats();

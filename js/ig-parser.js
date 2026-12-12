@@ -622,85 +622,12 @@
   }
 
   /**
-   * Generates a realistic demo dataset so users can explore VeriNauta immediately.
+   * Generates a safe demo dataset using only the official @joapps.app account
+   * (no third-party handles that could belong to real people).
    */
   function createDemoBuckets() {
     const now = Math.floor(Date.now() / 1000);
     const day = 86400;
-
-    const demoFollowing = [
-      ['estudio_norte.ar', now - 920 * day],
-      ['cafe.especialidad.ba', now - 840 * day],
-      ['tienda_urban_drop', now - 780 * day],
-      ['martu.fotografia', now - 690 * day],
-      ['fitness.coach.ok', now - 610 * day],
-      ['diseno.minimalista', now - 540 * day],
-      ['viajes_patagonia_ok', now - 480 * day],
-      ['lucas.dev.ar', now - 410 * day],
-      ['joapps.ok', now - 365 * day],
-      ['promo_sorteos_247', now - 340 * day],
-      ['sofia.arquitectura', now - 295 * day],
-      ['tech.news.latam', now - 260 * day],
-      ['club.running.sur', now - 210 * day],
-      ['gaston.musica', now - 180 * day],
-      ['moda_capsula_store', now - 145 * day],
-      ['camila.ilustra', now - 110 * day],
-      ['recetas.rapidas.hoy', now - 85 * day],
-      ['nico.filmmaker', now - 52 * day],
-      ['podcast.emprender', now - 31 * day],
-      ['valen.ceramica', now - 14 * day],
-      ['branding.studio.co', now - 9 * day],
-      ['tomas.ux', now - 5 * day]
-    ];
-
-    const demoFollowers = [
-      ['martu.fotografia', now - 680 * day],
-      ['lucas.dev.ar', now - 405 * day],
-      ['joapps.ok', now - 360 * day],
-      ['sofia.arquitectura', now - 290 * day],
-      ['gaston.musica', now - 170 * day],
-      ['camila.ilustra', now - 108 * day],
-      ['nico.filmmaker', now - 50 * day],
-      ['valen.ceramica', now - 12 * day],
-      ['tomas.ux', now - 4 * day],
-      // Fans (they follow you, you don't follow them)
-      ['agus.creativa', now - 120 * day],
-      ['fede.product', now - 74 * day],
-      ['juli.diseno', now - 45 * day],
-      ['diego.fotovideo', now - 19 * day],
-      ['mica.lettering', now - 6 * day]
-    ];
-
-    const demoPending = [
-      ['cuenta_privada_ejemplo', now - 190 * day],
-      ['galeria.arte.priv', now - 65 * day],
-      ['fotografo_invitado', now - 22 * day]
-    ];
-
-    const demoCloseFriends = [
-      ['martu.fotografia', now - 400 * day],
-      ['lucas.dev.ar', now - 350 * day],
-      ['estudio_norte.ar', now - 320 * day], // Not following back -> triggers Close Friends Alert!
-      ['viajes_patagonia_ok', now - 210 * day] // Not following back -> triggers Close Friends Alert!
-    ];
-
-    const demoRecentlyUnfollowed = [
-      ['noticias.random.24', now - 18 * day],
-      ['memes_diarios_ok', now - 7 * day]
-    ];
-
-    const demoBlocked = [
-      ['spam_cripto_bot99', now - 290 * day]
-    ];
-
-    const demoRestricted = [
-      ['cuenta_comentarios_molestos', now - 120 * day]
-    ];
-
-    const demoHiddenStories = [
-      ['ex_compa_oficina', now - 260 * day],
-      ['proveedor.mayorista', now - 95 * day]
-    ];
 
     const buckets = {
       following: new Map(),
@@ -714,53 +641,36 @@
       hiddenStories: new Map()
     };
 
-    for (const [u, ts] of demoFollowing) mergeAccount(buckets.following, u, ts, null);
-    for (const [u, ts] of demoFollowers) mergeAccount(buckets.followers, u, ts, null);
-    for (const [u, ts] of demoPending) mergeAccount(buckets.pending, u, ts, null);
-    for (const [u, ts] of demoCloseFriends) mergeAccount(buckets.closeFriends, u, ts, null);
-    for (const [u, ts] of demoRecentlyUnfollowed) mergeAccount(buckets.recentlyUnfollowed, u, ts, null);
-    for (const [u, ts] of demoBlocked) mergeAccount(buckets.blocked, u, ts, null);
-    for (const [u, ts] of demoRestricted) mergeAccount(buckets.restricted, u, ts, null);
-    for (const [u, ts] of demoHiddenStories) mergeAccount(buckets.hiddenStories, u, ts, null);
+    mergeAccount(buckets.following, 'joapps.app', now - 365 * day, null);
 
     return buckets;
   }
 
   /**
-   * Demo pair of exports (Older vs. Recent) so users can test the 2-ZIP Comparator in 1 click.
+   * Safe demo pair of exports (Older vs. Recent) using only @joapps.app.
    */
   function createDemoCompareBuckets() {
     const now = Math.floor(Date.now() / 1000);
     const day = 86400;
-    const recent = createDemoBuckets();
 
-    const old = {
-      following: new Map(recent.following),
-      followers: new Map(recent.followers)
+    const oldBuckets = {
+      following: new Map(),
+      followers: new Map()
+    };
+    const newBuckets = {
+      following: new Map(),
+      followers: new Map()
     };
 
-    // Simulate accounts that unfollowed between Old and Recent
-    mergeAccount(old.followers, 'estudio_norte.ar', now - 900 * day, null);
-    mergeAccount(old.followers, 'tienda_urban_drop', now - 760 * day, null);
-    mergeAccount(old.followers, 'club.running.sur', now - 205 * day, null);
-
-    // Simulate a possible deactivated/renamed account (was in BOTH old following & old followers, gone from recent)
-    mergeAccount(old.followers, 'perfil_viejo_2023', now - 520 * day, null);
-    mergeAccount(old.following, 'perfil_viejo_2023', now - 525 * day, null);
-
-    // Simulate an account you unfollowed since Old
-    mergeAccount(old.following, 'noticias.random.24', now - 310 * day, null);
-
-    // Simulate new followers gained in Recent (remove them from Old)
-    old.followers.delete('tomas.ux');
-    old.followers.delete('mica.lettering');
-    old.followers.delete('diego.fotovideo');
+    mergeAccount(oldBuckets.following, 'joapps.app', now - 400 * day, null);
+    mergeAccount(oldBuckets.followers, 'joapps.app', now - 390 * day, null);
+    mergeAccount(newBuckets.following, 'joapps.app', now - 400 * day, null);
 
     return {
-      oldBuckets: old,
-      newBuckets: recent,
-      oldName: 'instagram-2026-09.zip (Demo)',
-      newName: 'instagram-2026-12.zip (Demo)'
+      oldBuckets,
+      newBuckets,
+      oldName: 'export-anterior.zip (Demo)',
+      newName: 'export-reciente.zip (Demo)'
     };
   }
 
