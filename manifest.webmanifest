@@ -1,0 +1,16 @@
+{
+  "name": "VeriNauta by JoApps",
+  "short_name": "VeriNauta",
+  "description": "Analizador de seguidores de Instagram 100% local en tu navegador. Descubrí quién no te sigue sin contraseñas ni registro.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#FACC15",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

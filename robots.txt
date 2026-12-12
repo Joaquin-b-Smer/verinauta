@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://verinauta.joapps.com.ar/sitemap.xml
