@@ -305,6 +305,8 @@
       ecoPdfDesc: 'Suite PDF local: PDF a Word, Excel, comprimir, unir y firmar',
       ecoStemDesc: 'Separa canciones en 5 pistas con IA y metrónomo inteligente',
       ecoConverDesc: 'Conversor 100% local de imágenes, video y audio en tu navegador',
+      ecoVozDesc: 'Transcriptor de voz a texto 100% local con Whisper IA',
+      ecoModiDesc: 'Rediseño de espacios con IA gratis, Antes/Después y presupuesto',
       footerCopyHtml:
         '© 2026 <a href="https://joapps.com.ar" target="_blank" rel="noopener noreferrer">JoApps</a>. Todos los derechos reservados.',
       footerEngine: 'Hecho por JoApps • Sin registro • Sin contraseñas • Sin servidores',
@@ -612,6 +614,8 @@
       ecoPdfDesc: 'Local PDF suite: PDF to Word, Excel, compress, merge & sign',
       ecoStemDesc: 'Split songs into 5 AI stems with smart metronome',
       ecoConverDesc: '100% local image, video & audio converter in your browser',
+      ecoVozDesc: '100% local Whisper AI speech-to-text & subtitles in browser',
+      ecoModiDesc: 'Free AI room & space makeover with Before/After & budget',
       footerCopyHtml:
         '© 2026 <a href="https://joapps.com.ar" target="_blank" rel="noopener noreferrer">JoApps</a>. All rights reserved.',
       footerEngine: 'Made by JoApps • No sign-up • No passwords • No servers',
