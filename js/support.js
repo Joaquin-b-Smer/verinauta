@@ -31,6 +31,22 @@
     return document.documentElement.lang === 'en' ? 'en' : 'es';
   }
 
+  function getOrderedOptions(isAR, lang) {
+    var cafecito = {
+      id: 'cafecito',
+      name: 'Cafecito',
+      sub: 'Argentina',
+      href: CAFECITO_URL
+    };
+    var paypal = {
+      id: 'paypal',
+      name: 'PayPal',
+      sub: lang === 'en' ? 'International · $1 USD' : 'Exterior · $1 USD',
+      href: PAYPAL_URL
+    };
+    return isAR ? [cafecito, paypal] : [paypal, cafecito];
+  }
+
   function track(eventName, placement, provider) {
     try {
       if (typeof window.gtag === 'function') {
@@ -64,85 +80,105 @@
     } catch (e) {}
   }
 
+  function renderMenuItems(menuEl, placement, closeFn) {
+    if (!menuEl) return;
+    var options = getOrderedOptions(isArgentinaUser(), getLang());
+    menuEl.innerHTML = '';
+    for (var i = 0; i < options.length; i++) {
+      (function (opt) {
+        var a = document.createElement('a');
+        a.className = 'support-menu-item';
+        a.setAttribute('role', 'menuitem');
+        a.href = opt.href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.innerHTML =
+          '<span class="support-menu-item-text">' +
+          '<span class="support-menu-item-name">' + opt.name + '</span>' +
+          '<span class="support-menu-item-sub">' + opt.sub + '</span>' +
+          '</span>' +
+          '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+        a.addEventListener('click', function () {
+          saveCooldown('clickedAt');
+          track('support_prompt_click', placement, opt.id);
+          closeFn();
+        });
+        menuEl.appendChild(a);
+      })(options[i]);
+    }
+  }
+
+  function setMenuOpen(btn, menu, open) {
+    if (!btn || !menu) return;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.classList.toggle('is-open', open);
+    menu.classList.toggle('is-open', open);
+  }
+
+  function closeAllMenus() {
+    setMenuOpen(document.getElementById('supportPillDesktop'), document.getElementById('supportMenuDesktop'), false);
+    setMenuOpen(document.getElementById('supportPillMobile'), document.getElementById('supportMenuMobile'), false);
+  }
+
   function syncPills() {
-    var isAR = isArgentinaUser();
     var lang = getLang();
-    var provider = isAR ? 'cafecito' : 'paypal';
-    var href = isAR ? CAFECITO_URL : PAYPAL_URL;
-    var label = isAR ? 'Cafecito' : lang === 'en' ? 'Support $1' : 'Apoyar $1';
-    var title = isAR
-      ? lang === 'en'
-        ? 'Support JoApps on Cafecito (Argentina)'
-        : 'Invitanos un cafecito para mantener JoApps gratis'
-      : lang === 'en'
-        ? 'Support JoApps with $1 USD on PayPal'
-        : 'Apoyá a JoApps con $1 USD por PayPal';
+    var label = lang === 'en' ? 'Donate' : 'Donar';
+    var aria = lang === 'en' ? 'Donate to JoApps' : 'Donar a JoApps';
 
     var desktop = document.getElementById('supportPillDesktop');
     if (desktop) {
-      desktop.href = href;
-      desktop.title = title;
-      desktop.setAttribute('aria-label', title);
-      desktop.setAttribute('data-provider', provider);
+      desktop.setAttribute('aria-label', aria);
       var spanD = desktop.querySelector('.support-pill-label');
       if (spanD) spanD.textContent = label;
     }
-
     var mobile = document.getElementById('supportPillMobile');
     if (mobile) {
-      mobile.href = href;
-      mobile.title = title;
-      mobile.setAttribute('aria-label', title);
-      mobile.setAttribute('data-provider', provider);
+      mobile.setAttribute('aria-label', aria);
       var spanM = mobile.querySelector('.support-pill-label');
       if (spanM) spanM.textContent = label;
     }
 
+    renderMenuItems(document.getElementById('supportMenuDesktop'), 'header_pill', closeAllMenus);
+    renderMenuItems(document.getElementById('supportMenuMobile'), 'mobile_menu_pill', closeAllMenus);
+
     var toast = document.getElementById('supportToast');
     if (toast && toast.classList.contains('is-visible')) {
-      renderToastContent(toast, isAR, lang);
+      renderToastContent(toast, isArgentinaUser(), lang);
     }
   }
 
   function renderToastContent(el, isAR, lang) {
-    var primaryProvider = isAR ? 'cafecito' : 'paypal';
-    var altProvider = isAR ? 'paypal' : 'cafecito';
-    var primaryHref = isAR ? CAFECITO_URL : PAYPAL_URL;
-    var altHref = isAR ? PAYPAL_URL : CAFECITO_URL;
-
+    var options = getOrderedOptions(isAR, lang);
     var title = lang === 'en' ? 'Analysis ready! Did it help?' : '¡Análisis listo! ¿Te sirvió?';
     var body =
       lang === 'en'
-        ? 'VeriNauta runs 100% locally with no passwords or subscriptions. Support us to keep it free.'
-        : 'VeriNauta funciona 100% local, gratis y sin contraseñas. Si te sirvió, podés apoyarnos.';
-    var cta = isAR
-      ? lang === 'en'
-        ? 'Buy us a Cafecito'
-        : 'Invitanos un cafecito'
-      : lang === 'en'
-        ? 'Support with $1 USD'
-        : 'Apoyar con $1 USD (PayPal)';
-    var alt = isAR
-      ? lang === 'en'
-        ? 'Outside Argentina? PayPal ($1 USD)'
-        : '¿Desde el exterior? PayPal ($1 USD)'
-      : lang === 'en'
-        ? 'From Argentina? Cafecito'
-        : '¿Desde Argentina? Cafecito';
+        ? 'VeriNauta runs 100% locally with no passwords or subscriptions. Support us with a donation.'
+        : 'VeriNauta funciona 100% local, gratis y sin contraseñas. Si te sirvió, podés donar.';
 
     el.setAttribute('aria-label', title);
     el.querySelector('.support-toast-title').textContent = title;
     el.querySelector('.support-toast-body').textContent = body;
 
-    var ctaEl = el.querySelector('.support-toast-cta');
-    ctaEl.href = primaryHref;
-    ctaEl.setAttribute('data-provider', primaryProvider);
-    ctaEl.querySelector('span').textContent = cta;
-
-    var altEl = el.querySelector('.support-toast-alt');
-    altEl.href = altHref;
-    altEl.setAttribute('data-provider', altProvider);
-    altEl.textContent = alt;
+    var actions = el.querySelector('.support-toast-actions');
+    actions.innerHTML = '';
+    for (var i = 0; i < options.length; i++) {
+      (function (opt, idx) {
+        var a = document.createElement('a');
+        a.className = idx === 0 ? 'support-toast-cta' : 'support-toast-cta-secondary';
+        a.href = opt.href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.innerHTML =
+          '<span>' + opt.name + ' · ' + opt.sub + '</span>' +
+          '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+        a.addEventListener('click', function () {
+          saveCooldown('clickedAt');
+          track('support_prompt_click', 'post_action', opt.id);
+          el.classList.remove('is-visible');
+        });
+        actions.appendChild(a);
+      })(options[i], i);
+    }
   }
 
   function ensureToast() {
@@ -163,27 +199,12 @@
       '</span>' +
       '<div><p class="support-toast-title"></p><p class="support-toast-body"></p></div>' +
       '</div>' +
-      '<div class="support-toast-actions">' +
-      '<a class="support-toast-cta" target="_blank" rel="noopener noreferrer"><span></span>' +
-      '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>' +
-      '</a>' +
-      '<a class="support-toast-alt" target="_blank" rel="noopener noreferrer"></a>' +
-      '</div>';
+      '<div class="support-toast-actions"></div>';
 
     el.querySelector('.support-toast-close').addEventListener('click', function () {
       saveCooldown('dismissedAt');
       el.classList.remove('is-visible');
     });
-
-    function onSupportLinkClick(ev) {
-      var provider = ev.currentTarget.getAttribute('data-provider') || 'cafecito';
-      saveCooldown('clickedAt');
-      track('support_prompt_click', 'post_action', provider);
-      el.classList.remove('is-visible');
-    }
-
-    el.querySelector('.support-toast-cta').addEventListener('click', onSupportLinkClick);
-    el.querySelector('.support-toast-alt').addEventListener('click', onSupportLinkClick);
 
     document.body.appendChild(el);
     return el;
@@ -205,20 +226,35 @@
 
   function init() {
     syncPills();
-    var desktop = document.getElementById('supportPillDesktop');
-    if (desktop) {
-      desktop.addEventListener('click', function () {
-        saveCooldown('clickedAt');
-        track('support_prompt_click', 'header_pill', desktop.getAttribute('data-provider') || 'cafecito');
+    var btnD = document.getElementById('supportPillDesktop');
+    var menuD = document.getElementById('supportMenuDesktop');
+    if (btnD && menuD) {
+      btnD.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var next = btnD.getAttribute('aria-expanded') !== 'true';
+        closeAllMenus();
+        setMenuOpen(btnD, menuD, next);
       });
     }
-    var mobile = document.getElementById('supportPillMobile');
-    if (mobile) {
-      mobile.addEventListener('click', function () {
-        saveCooldown('clickedAt');
-        track('support_prompt_click', 'mobile_menu_pill', mobile.getAttribute('data-provider') || 'cafecito');
+    var btnM = document.getElementById('supportPillMobile');
+    var menuM = document.getElementById('supportMenuMobile');
+    if (btnM && menuM) {
+      btnM.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var next = btnM.getAttribute('aria-expanded') !== 'true';
+        setMenuOpen(btnM, menuM, next);
       });
     }
+    document.addEventListener('pointerdown', function (ev) {
+      var wrapD = document.getElementById('supportWrapDesktop');
+      var wrapM = document.getElementById('supportWrapMobile');
+      if (wrapD && wrapD.contains(ev.target)) return;
+      if (wrapM && wrapM.contains(ev.target)) return;
+      closeAllMenus();
+    });
+    window.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeAllMenus();
+    });
   }
 
   if (document.readyState === 'loading') {
