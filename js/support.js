@@ -117,6 +117,7 @@
 
   function closeAllMenus() {
     setMenuOpen(document.getElementById('supportPillDesktop'), document.getElementById('supportMenuDesktop'), false);
+    setMenuOpen(document.getElementById('supportPillBar'), document.getElementById('supportMenuBar'), false);
     setMenuOpen(document.getElementById('supportPillMobile'), document.getElementById('supportMenuMobile'), false);
   }
 
@@ -125,20 +126,22 @@
     var label = lang === 'en' ? 'Donate' : 'Donar';
     var aria = lang === 'en' ? 'Donate to JoApps' : 'Donar a JoApps';
 
-    var desktop = document.getElementById('supportPillDesktop');
-    if (desktop) {
-      desktop.setAttribute('aria-label', aria);
-      var spanD = desktop.querySelector('.support-pill-label');
-      if (spanD) spanD.textContent = label;
-    }
-    var mobile = document.getElementById('supportPillMobile');
-    if (mobile) {
-      mobile.setAttribute('aria-label', aria);
-      var spanM = mobile.querySelector('.support-pill-label');
-      if (spanM) spanM.textContent = label;
+    var tagline = document.getElementById('supportBarTagline');
+    if (tagline) {
+      tagline.textContent = lang === 'en' ? '100% free · No passwords' : '100% gratis · Sin contraseñas';
     }
 
+    ['supportPillDesktop', 'supportPillBar', 'supportPillMobile'].forEach(function (id) {
+      var btn = document.getElementById(id);
+      if (btn) {
+        btn.setAttribute('aria-label', aria);
+        var span = btn.querySelector('.support-pill-label');
+        if (span) span.textContent = label;
+      }
+    });
+
     renderMenuItems(document.getElementById('supportMenuDesktop'), 'header_pill', closeAllMenus);
+    renderMenuItems(document.getElementById('supportMenuBar'), 'mobile_header_pill', closeAllMenus);
     renderMenuItems(document.getElementById('supportMenuMobile'), 'mobile_menu_pill', closeAllMenus);
 
     var toast = document.getElementById('supportToast');
@@ -245,10 +248,22 @@
         setMenuOpen(btnM, menuM, next);
       });
     }
+    var btnB = document.getElementById('supportPillBar');
+    var menuB = document.getElementById('supportMenuBar');
+    if (btnB && menuB) {
+      btnB.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var next = btnB.getAttribute('aria-expanded') !== 'true';
+        closeAllMenus();
+        setMenuOpen(btnB, menuB, next);
+      });
+    }
     document.addEventListener('pointerdown', function (ev) {
       var wrapD = document.getElementById('supportWrapDesktop');
+      var wrapB = document.getElementById('supportWrapBar');
       var wrapM = document.getElementById('supportWrapMobile');
       if (wrapD && wrapD.contains(ev.target)) return;
+      if (wrapB && wrapB.contains(ev.target)) return;
       if (wrapM && wrapM.contains(ev.target)) return;
       closeAllMenus();
     });

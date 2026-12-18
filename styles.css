@@ -3122,6 +3122,30 @@ main {
   display: inline-flex;
 }
 
+.mobile-support-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mobile-support-tagline {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+  .mobile-support-bar {
+    display: none;
+  }
+}
+
 .support-menu-wrap-mobile {
   display: flex;
   flex-direction: column;
