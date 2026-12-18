@@ -3112,3 +3112,165 @@ main {
     max-width: none;
   }
 }
+
+
+/* ==========================================================================
+   JoApps Support Pill & Post-Action Toast (Cafecito AR / PayPal 1 USD)
+   ========================================================================== */
+.support-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-yellow-border);
+  background: var(--accent-yellow-soft);
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-yellow-text-strong);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.support-pill:hover {
+  background: var(--accent-yellow);
+  color: var(--text-on-accent);
+  transform: translateY(-1px);
+}
+
+.support-pill-mobile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--accent-yellow-border);
+  background: var(--accent-yellow-soft);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-yellow-text-strong);
+  text-decoration: none;
+}
+
+.support-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 999;
+  width: calc(100vw - 32px);
+  max-width: 340px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--accent-yellow-border);
+  color: var(--text-primary);
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.support-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.support-toast-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.support-toast-close:hover {
+  color: var(--text-primary);
+  background: var(--accent-yellow-soft);
+}
+
+.support-toast-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding-right: 22px;
+}
+
+.support-toast-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-yellow-soft);
+  border: 1px solid var(--accent-yellow-border);
+  color: var(--accent-yellow-text-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.support-toast-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.support-toast-body {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.support-toast-actions {
+  margin-top: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.support-toast-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--accent-yellow);
+  color: var(--text-on-accent);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: opacity 160ms ease;
+}
+
+.support-toast-cta:hover {
+  opacity: 0.92;
+}
+
+.support-toast-alt {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.support-toast-alt:hover {
+  color: var(--accent-yellow-text-strong);
+}

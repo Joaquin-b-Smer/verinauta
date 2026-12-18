@@ -220,6 +220,7 @@
     });
 
     applyTheme();
+    if (window.VeriNautaSupport) window.VeriNautaSupport.syncLang();
     updateSplitSlotsUI();
     updateCompareSlotsUI();
     updateBatchButtonText();
@@ -533,6 +534,9 @@
 
     renderDashboard();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!isDemo && window.VeriNautaSupport) {
+      window.VeriNautaSupport.trigger(2000);
+    }
   }
 
   function showUploadScreen(targetMode) {
@@ -1146,6 +1150,9 @@
 
   function handleRunCompare() {
     if (!state.compareSlots.old || !state.compareSlots.new) return;
+    if (window.VeriNautaSupport) {
+      window.VeriNautaSupport.trigger(2000);
+    }
     openCompareResult(
       state.compareSlots.old.buckets,
       state.compareSlots.new.buckets,
