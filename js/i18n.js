@@ -310,6 +310,8 @@
       footerCopyHtml:
         '© 2026 <a href="https://joapps.com.ar" target="_blank" rel="noopener noreferrer">JoApps</a>. Todos los derechos reservados.',
       footerEngine: 'Hecho por JoApps • Sin registro • Sin contraseñas • Sin servidores',
+      footerLegalHtml:
+        '<a href="https://joapps.com.ar/privacidad" target="_blank" rel="noopener noreferrer">Privacidad</a> · <a href="https://joapps.com.ar/terminos" target="_blank" rel="noopener noreferrer">Términos</a> · <a href="https://joapps.com.ar/#contacto" target="_blank" rel="noopener noreferrer">Contacto</a>',
       footerMicroLeft: 'VeriNauta V1.0 • Local-First Instagram Analyzer',
       footerLeft: 'VeriNauta — Herramienta gratuita de análisis de seguidores sin login.',
       footerRight: 'Hecho con la estética de'
@@ -619,6 +621,8 @@
       footerCopyHtml:
         '© 2026 <a href="https://joapps.com.ar" target="_blank" rel="noopener noreferrer">JoApps</a>. All rights reserved.',
       footerEngine: 'Made by JoApps • No sign-up • No passwords • No servers',
+      footerLegalHtml:
+        '<a href="https://joapps.com.ar/en/privacy" target="_blank" rel="noopener noreferrer">Privacy</a> · <a href="https://joapps.com.ar/en/terms" target="_blank" rel="noopener noreferrer">Terms</a> · <a href="https://joapps.com.ar/en#contacto" target="_blank" rel="noopener noreferrer">Contact</a>',
       footerMicroLeft: 'VeriNauta V1.0 • Local-First Instagram Analyzer',
       footerLeft: 'VeriNauta — Free, private Instagram follower analyzer.',
       footerRight: 'Built with the visual identity of'
